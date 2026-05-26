@@ -1,0 +1,16 @@
+`timescale 1ns / 1ps
+// ====================================================================
+// DESIGN UNDER TEST (DUT): STRUCTURAL SWITCH-LEVEL CMOS INVERTER
+// ====================================================================
+module cmos_inverter (
+    output wire out,
+    input wire in
+);
+    supply1 vdd;
+    supply0 gnd;
+
+    // Idealized switch-level primitive instantiations
+    pmos pull_up   (out, vdd, in);
+    nmos pull_down (out, gnd, in);
+
+endmodule

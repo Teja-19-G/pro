@@ -1,0 +1,32 @@
+
+// TESTBENCH VECTOR GENERATOR: PARAMETRIC TIMING STIMULUS
+
+
+`timescale 1ns / 1ps
+
+module tb_cmos_inverter;
+
+    reg tb_in;
+    wire tb_out;
+
+    // Instantiate Design Matrix via Named Mapping Connection
+    cmos_inverter dut (
+        .out(tb_out),
+        .in(tb_in)
+    );
+
+    initial begin
+        // Hook for the EPWave engine viewer
+        $dumpfile("dump.vcd");
+        $dumpvars(0, tb_cmos_inverter);
+
+        // Sequence transitions every 10 nanoseconds
+        tb_in = 0; #10;
+        tb_in = 1; #10;
+        tb_in = 0; #10;
+        tb_in = 1; #10;
+
+        $finish; // Terminate execution
+    end
+
+endmodule
